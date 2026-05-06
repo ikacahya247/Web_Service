@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LOTTE Mart Web Service</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial;
+        }
+
+        body{
+            background:#eef1f9;
+        }
+
+        header{
+            background:linear-gradient(90deg,#6C63FF,#8E7CFF);
+            color:white;
+            padding:25px;
+            text-align:center;
+            font-size:40px;
+            font-weight:bold;
+        }
+
+        nav{
+            background:white;
+            padding:18px;
+            text-align:center;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        nav button{
+            padding:12px 25px;
+            margin:5px;
+            border:none;
+            border-radius:12px;
+            background:#6C63FF;
+            color:white;
+            font-size:17px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        nav button:hover{
+            background:#5848e5;
+            transform:scale(1.05);
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            padding:35px;
+        }
+
+        footer{
+            background:#2d2d44;
+            color:white;
+            text-align:center;
+            padding:18px;
+            margin-top:40px;
+            font-size:20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    LOTTE Mart Web Service
+</header>
+
+<nav>
+    <button onclick="home()">Home</button>
+    <button onclick="admin()">Admin</button>
+    <button onclick="pegawai()">Pegawai</button>
+    <button onclick="customer()">Customer</button>
+</nav>
+
+<div class="container">
+
+    <div id="konten">
+
+        <div style="
+            background:white;
+            padding:40px;
+            border-radius:25px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        ">
+
+            <h1 style="color:#6C63FF;">
+                Selamat Datang di LOTTE Mart
+            </h1>
+
+            <p style="
+                margin-top:20px;
+                font-size:20px;
+                color:gray;
+            ">
+                Sistem Web Service Penjualan Toko Grosir
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    UTS Web Service - LOTTE Mart
+</footer>
+
+<script>
+
+// ================= HOME =================
+
+function home(){
+
+    document.getElementById("konten").innerHTML = `
+    
+        <div style="
+            background:white;
+            padding:40px;
+            border-radius:25px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        ">
+
+            <h1 style="color:#6C63FF;">
+                Selamat Datang di LOTTE Mart
+            </h1>
+
+            <p style="
+                margin-top:20px;
+                font-size:20px;
+                color:gray;
+            ">
+                Sistem Web Service Penjualan Toko Grosir
+            </p>
+
+        </div>
+
+    `;
+}
+
+
+// ================= ADMIN =================
+
+function admin(){
+
+    fetch("UTS_TOKO_GROSIR_230119011.php")
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        let produkHTML = "";
+
+        data.forEach(d => {
+
+            produkHTML += `
+
+            <div style="
+                background:#f4f7ff;
+                padding:18px;
+                border-radius:15px;
+                margin-top:15px;
+            ">
+
+                <h3 style="color:#6C63FF;">
+                    ${d.nama}
+                </h3>
+
+                <p style="
+                    margin-top:8px;
+                    color:#6C63FF;
+                    font-weight:bold;
+                ">
+                    Harga : Rp.${d.harga}
+                </p>
+
+                <p style="
+                    margin-top:5px;
+                    color:green;
+                    font-weight:bold;
+                ">
+                    Stok : ${d.stok}
+                </p>
+
+            </div>
+
+            `;
+
+        });
+
+        document.getElementById("konten").innerHTML = `
+        
+        <div style="
+            display:flex;
+            justify-content:center;
+            margin-top:30px;
+        ">
+
+            <div style="
+                width:950px;
+                background:white;
+                border-radius:25px;
+                overflow:hidden;
+                box-shadow:0 10px 25px rgba(0,0,0,0.1);
+                display:flex;
+            ">
+
+                <div style="
+                    width:40%;
+                    background:linear-gradient(180deg,#6C63FF,#8E7CFF);
+                    color:white;
+                    padding:40px;
+                    text-align:center;
+                ">
+
+                    <img 
+                        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                        width="120"
+                    >
+
+                    <h1 style="
+                        margin-top:20px;
+                        font-size:32px;
+                    ">
+                        Admin Panel
+                    </h1>
+
+                    <p style="
+                        margin-top:15px;
+                        line-height:28px;
+                    ">
+                        Kelola produk, harga, dan stok barang LOTTE Mart.
+                    </p>
+
+                </div>
+
+                <div style="
+                    width:60%;
+                    padding:40px;
+                    max-height:700px;
+                    overflow:auto;
+                ">
+
+                    <h2 style="
+                        color:#6C63FF;
+                        margin-bottom:25px;
+                    ">
+                        Tambah Produk
+                    </h2>
+
+                    <input 
+                        type="text"
+                        id="namaProduk"
+                        placeholder="Nama Produk"
+                        style="
+                            width:100%;
+                            padding:15px;
+                            margin-bottom:15px;
+                            border:none;
+                            border-radius:12px;
+                            background:#f4f7ff;
+                        "
+                    >
+
+                    <input 
+                        type="number"
+                        id="hargaProduk"
+                        placeholder="Harga Produk"
+                        style="
+                            width:100%;
+                            padding:15px;
+                            margin-bottom:15px;
+                            border:none;
+                            border-radius:12px;
+                            background:#f4f7ff;
+                        "
+                    >
+
+                    <input 
+                        type="number"
+                        id="stokProduk"
+                        placeholder="Jumlah Stok"
+                        style="
+                            width:100%;
+                            padding:15px;
+                            margin-bottom:20px;
+                            border:none;
+                            border-radius:12px;
+                            background:#f4f7ff;
+                        "
+                    >
+
+                    <button 
+                        onclick="simpanProduk()"
+                        style="
+                            width:100%;
+                            padding:15px;
+                            border:none;
+                            border-radius:12px;
+                            background:linear-gradient(90deg,#6C63FF,#8E7CFF);
+                            color:white;
+                            font-size:18px;
+                            font-weight:bold;
+                            cursor:pointer;
+                        "
+                    >
+                        Simpan Produk
+                    </button>
+
+                    <h2 style="
+                        margin-top:35px;
+                        color:#6C63FF;
+                    ">
+                        Data Produk
+                    </h2>
+
+                    ${produkHTML}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+function simpanProduk(){
+
+    let nama = document.getElementById("namaProduk").value;
+
+    let harga = document.getElementById("hargaProduk").value;
+
+    let stok = document.getElementById("stokProduk").value;
+
+    fetch("UTS_TOKO_GROSIR_230119011.php", {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body: JSON.stringify({
+            nama:nama,
+            harga:harga,
+            stok:stok
+        })
+
+    })
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        alert(data.pesan);
+
+        admin();
+
+    });
+}
+
+
+// ================= PEGAWAI =================
+
+function pegawai(){
+
+    fetch("UTS_TOKO_GROSIR_230119011.php")
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        let totalProduk = data.length;
+
+        let totalStok = 0;
+
+        let isi = `
+
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+            margin-bottom:30px;
+        ">
+
+            <div style="
+                background:linear-gradient(90deg,#6C63FF,#8E7CFF);
+                color:white;
+                padding:25px;
+                border-radius:20px;
+            ">
+                <h2>Total Produk</h2>
+                <h1 style="margin-top:10px;">
+                    ${totalProduk}
+                </h1>
+            </div>
+
+            <div style="
+                background:linear-gradient(90deg,#00b894,#00cec9);
+                color:white;
+                padding:25px;
+                border-radius:20px;
+            ">
+                <h2>Total Stok</h2>
+                <h1 id="totalStok"></h1>
+            </div>
+
+        </div>
+
+        <div style="
+            background:white;
+            padding:25px;
+            border-radius:20px;
+        ">
+
+            <h1 style="
+                color:#6C63FF;
+                margin-bottom:25px;
+            ">
+                Dashboard Pegawai
+            </h1>
+
+            <div style="
+                display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+                gap:20px;
+            " id="produkPegawai">
+
+            </div>
+
+        </div>
+
+        `;
+
+        document.getElementById("konten").innerHTML = isi;
+
+        let produkHTML = "";
+
+        data.forEach(d => {
+
+            totalStok += parseInt(d.stok);
+
+            produkHTML += `
+
+            <div style="
+                background:#f4f7ff;
+                padding:20px;
+                border-radius:18px;
+            ">
+
+                <div style="text-align:center;">
+
+                    <img 
+                        src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png"
+                        width="70"
+                    >
+
+                </div>
+
+                <h2 style="
+                    color:#6C63FF;
+                    margin-top:15px;
+                ">
+                    ${d.nama}
+                </h2>
+
+                <div style="
+                    margin-top:15px;
+                    color:#6C63FF;
+                    font-weight:bold;
+                    font-size:18px;
+                ">
+                    Harga : Rp.${d.harga}
+                </div>
+
+                <div style="
+                    margin-top:10px;
+                    color:green;
+                    font-weight:bold;
+                    font-size:18px;
+                ">
+                    Stok : ${d.stok}
+                </div>
+
+            </div>
+
+            `;
+        });
+
+        document.getElementById("produkPegawai").innerHTML = produkHTML;
+
+        document.getElementById("totalStok").innerHTML = totalStok;
+
+    });
+
+}
+
+
+// ================= CUSTOMER =================
+
+function customer(){
+
+    fetch("UTS_TOKO_GROSIR_230119011.php")
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        let isi = `
+
+        <div style="
+            background:white;
+            padding:30px;
+            border-radius:25px;
+            margin-bottom:30px;
+            text-align:center;
+        ">
+
+            <h1 style="
+                color:#6C63FF;
+                font-size:40px;
+            ">
+                Produk Customer
+            </h1>
+
+            <p style="
+                margin-top:15px;
+                color:gray;
+                font-size:18px;
+            ">
+                Cari produk dan lihat harga terbaru
+            </p>
+
+            <input 
+                type="text"
+                id="searchProduk"
+                placeholder="Cari produk..."
+                onkeyup="cariProduk()"
+                style="
+                    width:60%;
+                    padding:15px;
+                    margin-top:25px;
+                    border:none;
+                    border-radius:15px;
+                    background:#f4f7ff;
+                    font-size:16px;
+                "
+            >
+
+        </div>
+
+        <div 
+            id="produkCustomer"
+            style="
+                display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+                gap:25px;
+            "
+        >
+
+        </div>
+
+        `;
+
+        document.getElementById("konten").innerHTML = isi;
+
+        let produkHTML = "";
+
+        data.forEach(d => {
+
+            produkHTML += `
+
+            <div class="itemProduk" style="
+                background:white;
+                border-radius:20px;
+                padding:25px;
+            ">
+
+                <div style="text-align:center;">
+
+                    <img 
+                        src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png"
+                        width="90"
+                    >
+
+                </div>
+
+                <h2 style="
+                    margin-top:20px;
+                    color:#6C63FF;
+                    text-align:center;
+                ">
+                    ${d.nama}
+                </h2>
+
+                <div style="
+                    margin-top:20px;
+                    background:#f4f7ff;
+                    padding:12px;
+                    border-radius:12px;
+                    text-align:center;
+                    color:#6C63FF;
+                    font-weight:bold;
+                ">
+                    Harga : Rp.${d.harga}
+                </div>
+
+                <div style="
+                    margin-top:12px;
+                    background:#eaffea;
+                    padding:12px;
+                    border-radius:12px;
+                    text-align:center;
+                    color:green;
+                    font-weight:bold;
+                ">
+                    Stok : ${d.stok}
+                </div>
+
+            </div>
+
+            `;
+        });
+
+        document.getElementById("produkCustomer").innerHTML = produkHTML;
+
+        window.cariProduk = function(){
+
+            let input = document
+            .getElementById("searchProduk")
+            .value
+            .toLowerCase();
+
+            let produk = document.querySelectorAll(".itemProduk");
+
+            produk.forEach(item => {
+
+                let nama = item.innerText.toLowerCase();
+
+                if(nama.includes(input)){
+                    item.style.display = "block";
+                }else{
+                    item.style.display = "none";
+                }
+
+            });
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
